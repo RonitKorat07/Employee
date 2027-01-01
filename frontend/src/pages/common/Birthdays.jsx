@@ -118,6 +118,7 @@ function Birthdays() {
       !q ||
       person.name?.toLowerCase().includes(q) ||
       person.email?.toLowerCase().includes(q) ||
+      person.departmentname?.toLowerCase().includes(q) ||
       getRoleLabel(person.rolename).toLowerCase().includes(q)
 
     if (!matchesSearch) return false
@@ -263,6 +264,7 @@ function Birthdays() {
               <thead className="sticky top-0 z-10 border-b border-border bg-bg text-xs font-semibold text-text-muted">
                 <tr>
                   <th className="px-4 py-2.5">User</th>
+                  <th className="px-4 py-2.5">Department</th>
                   <th className="px-4 py-2.5">Role</th>
                   <th className="px-4 py-2.5">Birthdate</th>
                   <th className="px-4 py-2.5">Next birthday</th>
@@ -309,6 +311,17 @@ function Birthdays() {
                             </p>
                           </div>
                         </div>
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-2.5">
+                        {person.departmentname ? (
+                          <span className="text-text-secondary">
+                            {person.departmentname}
+                          </span>
+                        ) : (
+                          <span className="text-xs italic text-text-muted">
+                            Unassigned
+                          </span>
+                        )}
                       </td>
                       <td className="whitespace-nowrap px-4 py-2.5">
                         <Badge variant={isRoleHr(person.rolename) ? 'primary' : 'warning'}>

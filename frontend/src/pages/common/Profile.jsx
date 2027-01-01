@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
+  Building2,
   Cake,
   CheckCircle2,
   Lock,
@@ -297,11 +298,11 @@ function Profile() {
                 </div>
 
                 <div className="flex items-center gap-2.5 rounded-lg border border-border bg-surface px-3.5 py-2.5">
-                  <Lock className="h-4 w-4 shrink-0 text-text-muted" />
+                  <Building2 className="h-4 w-4 shrink-0 text-text-muted" />
                   <div className="min-w-0">
-                    <p className="text-[11px] text-text-muted">Password</p>
-                    <p className="text-[13px] font-medium tracking-widest text-text">
-                      ••••••••
+                    <p className="text-[11px] text-text-muted">Department</p>
+                    <p className="truncate text-[13px] font-medium text-text">
+                      {profile?.departmentname || 'Unassigned'}
                     </p>
                   </div>
                 </div>

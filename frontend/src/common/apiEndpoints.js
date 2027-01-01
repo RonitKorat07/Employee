@@ -20,8 +20,19 @@ export const API_ENDPOINTS = {
     DELETE: (id) => `/holidays/${id}`,
   },
 
+  DEPARTMENTS: {
+    LIST: '/departments',
+    CREATE: '/departments',
+    UPDATE: (id) => `/departments/${id}`,
+    DELETE: (id) => `/departments/${id}`,
+  },
+
   USERS: {
     LIST: '/users',
+    ROLES: '/users/roles',
+    CREATE: '/users',
+    UPDATE: (id) => `/users/${id}`,
+    STATUS: (id) => `/users/${id}/status`,
     PROFILE: '/users/profile',
     BIRTHDAYS: '/users/birthdays',
   },
@@ -39,5 +50,21 @@ export const API_ENDPOINTS = {
     APPROVE: (id) => `/leaves/${id}/approve`,
     REJECT: (id) => `/leaves/${id}/reject`,
     HR_CREATE: '/leaves/hr-create',
+  },
+
+  ATTENDANCE: {
+    TODAY: '/attendance/today',
+    PUNCH_IN: '/attendance/punch-in',
+    BREAK: '/attendance/break',
+    PUNCH_OUT: '/attendance/punch-out',
+    LAST_7_DAYS: '/attendance/last-7-days',
+    MONTHLY_REPORT: '/attendance/monthly-report',
+    HR_DAILY: '/attendance/hr/daily',
+    HR_MONTHLY: '/attendance/hr/monthly',
+  },
+
+  DASHBOARD: {
+    HR: '/dashboard/hr',
+    EMPLOYEE: '/dashboard/employee',
   },
 }

@@ -118,6 +118,13 @@ export const getMyLeaves = async (req, res, next) => {
 export const getAllLeaves = async (req, res, next) => {
   try {
     const userId = req.query.userId ? Number(req.query.userId) : null
+    const rawDept = req.query.departmentId
+    const parsedDept =
+      rawDept !== undefined && rawDept !== '' && rawDept !== 'all'
+        ? Number(rawDept)
+        : null
+    const departmentId =
+      parsedDept === -1 || isPositiveInt(parsedDept) ? parsedDept : null
     const leaveTypeId = req.query.leaveTypeId ? Number(req.query.leaveTypeId) : null
     const statusParam = req.query.status ? String(req.query.status).toUpperCase() : null
     const status = statusParam && VALID_STATUSES.includes(statusParam) ? statusParam : null
@@ -131,6 +138,7 @@ export const getAllLeaves = async (req, res, next) => {
         .request()
         .input('qtype', sql.NVarChar(50), 'SELECT_ALL')
         .input('userid', sql.Int, isPositiveInt(userId) ? userId : null)
+        .input('departmentid', sql.Int, departmentId)
         .input('leavetypeid', sql.Int, isPositiveInt(leaveTypeId) ? leaveTypeId : null)
         .input('status', sql.NVarChar(20), status)
         .input('fromdate', sql.Date, fromDate)

@@ -2,12 +2,16 @@ import { useEffect, useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import {
   Briefcase,
+  Building2,
   Cake,
   CalendarDays,
   CalendarOff,
+  Clock,
+  FileBarChart2,
   LayoutDashboard,
   LogOut,
   UserCircle,
+  Users,
   X,
 } from 'lucide-react'
 import { API_ENDPOINTS } from '../common/apiEndpoints.js'
@@ -109,6 +113,30 @@ function Sidebar({ open, onClose }) {
                     <span>Dashboard</span>
                   </NavLink>
                   <NavLink
+                    to="/hr/employees"
+                    onClick={onClose}
+                    className={linkClass}
+                  >
+                    <Users className="h-4 w-4 shrink-0" />
+                    <span>Employees</span>
+                  </NavLink>
+                  <NavLink
+                    to="/hr/departments"
+                    onClick={onClose}
+                    className={linkClass}
+                  >
+                    <Building2 className="h-4 w-4 shrink-0" />
+                    <span>Departments</span>
+                  </NavLink>
+                  <NavLink
+                    to="/hr/attendance-report"
+                    onClick={onClose}
+                    className={linkClass}
+                  >
+                    <FileBarChart2 className="h-4 w-4 shrink-0" />
+                    <span>Attendance Report</span>
+                  </NavLink>
+                  <NavLink
                     to="/hr/leaves"
                     onClick={onClose}
                     className={linkClass}
@@ -128,6 +156,22 @@ function Sidebar({ open, onClose }) {
                   >
                     <LayoutDashboard className="h-4 w-4 shrink-0" />
                     <span>Dashboard</span>
+                  </NavLink>
+                  <NavLink
+                    to="/employee/attendance"
+                    onClick={onClose}
+                    className={linkClass}
+                  >
+                    <Clock className="h-4 w-4 shrink-0" />
+                    <span>Attendance</span>
+                  </NavLink>
+                  <NavLink
+                    to="/employee/reports"
+                    onClick={onClose}
+                    className={linkClass}
+                  >
+                    <FileBarChart2 className="h-4 w-4 shrink-0" />
+                    <span>Reports</span>
                   </NavLink>
                   <NavLink
                     to="/employee/leaves"

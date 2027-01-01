@@ -42,6 +42,7 @@ const EMPTY_SUMMARY = {
 
 const EMPTY_FILTERS = {
   userId: 'all',
+  departmentId: 'all',
   leaveTypeId: 'all',
   status: 'all',
   fromDate: '',
@@ -74,6 +75,7 @@ function LeaveManagement() {
   const [leaves, setLeaves] = useState([])
   const [summary, setSummary] = useState(EMPTY_SUMMARY)
   const [users, setUsers] = useState([])
+  const [departments, setDepartments] = useState([])
   const [leaveTypes, setLeaveTypes] = useState([])
   const [filters, setFilters] = useState(EMPTY_FILTERS)
   const [loading, setLoading] = useState(true)
@@ -90,11 +92,13 @@ function LeaveManagement() {
 
   const fetchMeta = async () => {
     try {
-      const [usersData, typesData] = await Promise.all([
+      const [usersData, deptData, typesData] = await Promise.all([
         getData(API_ENDPOINTS.USERS.LIST),
+        getData(`${API_ENDPOINTS.DEPARTMENTS.LIST}?includeInactive=true`),
         getData(API_ENDPOINTS.LEAVE_TYPES.LIST),
       ])
       setUsers(usersData.users || [])
+      setDepartments(deptData.departments || [])
       setLeaveTypes(typesData.leaveTypes || [])
     } catch (err) {
       toast.error(err.message)
@@ -107,6 +111,9 @@ function LeaveManagement() {
       const params = new URLSearchParams()
       if (currentFilters.userId && currentFilters.userId !== 'all') {
         params.set('userId', currentFilters.userId)
+      }
+      if (currentFilters.departmentId && currentFilters.departmentId !== 'all') {
+        params.set('departmentId', currentFilters.departmentId)
       }
       if (currentFilters.leaveTypeId && currentFilters.leaveTypeId !== 'all') {
         params.set('leaveTypeId', currentFilters.leaveTypeId)
@@ -156,6 +163,15 @@ function LeaveManagement() {
     ...userOptions,
   ]
 
+  const departmentFilterOptions = [
+    { value: 'all', label: 'All departments' },
+    { value: '-1', label: 'Unassigned' },
+    ...departments.map((d) => ({
+      value: String(d.id),
+      label: d.isactive ? d.name : `${d.name} (Inactive)`,
+    })),
+  ]
+
   const leaveTypeOptions = leaveTypes.map((t) => ({
     value: String(t.id),
     label: t.name,
@@ -177,6 +193,7 @@ function LeaveManagement() {
 
   const hasActiveFilters =
     filters.userId !== 'all' ||
+    filters.departmentId !== 'all' ||
     filters.leaveTypeId !== 'all' ||
     filters.status !== 'all' ||
     Boolean(filters.fromDate) ||
@@ -358,7 +375,18 @@ function LeaveManagement() {
             }
             options={userFilterOptions}
             searchPlaceholder="Search employee..."
-            className="w-full sm:w-48"
+            className="w-full sm:w-44"
+          />
+
+          <Select
+            id="hr-filter-department"
+            value={filters.departmentId}
+            onChange={(value) =>
+              setFilters((prev) => ({ ...prev, departmentId: value }))
+            }
+            options={departmentFilterOptions}
+            searchPlaceholder="Search department..."
+            className="w-full sm:w-44"
           />
 
           <Select
@@ -441,6 +469,7 @@ function LeaveManagement() {
               <thead className="sticky top-0 z-10 border-b border-border bg-bg text-xs font-semibold text-text-muted">
                 <tr>
                   <th className="px-4 py-2.5">Employee</th>
+                  <th className="px-4 py-2.5">Department</th>
                   <th className="px-4 py-2.5">Leave Type</th>
                   <th className="px-4 py-2.5">From</th>
                   <th className="px-4 py-2.5">To</th>
@@ -476,6 +505,17 @@ function LeaveManagement() {
                             </p>
                           </div>
                         </div>
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-2.5">
+                        {leave.departmentname ? (
+                          <Badge variant="primary">
+                            {leave.departmentname}
+                          </Badge>
+                        ) : (
+                          <span className="text-xs italic text-text-muted">
+                            Unassigned
+                          </span>
+                        )}
                       </td>
                       <td className="whitespace-nowrap px-4 py-2.5 font-medium text-text-secondary">
                         {leave.leavetypename}

@@ -1,5 +1,5 @@
-import crypto from 'crypto'
 import { getPool, sql } from '../config/db.js'
+import { hashPassword, verifyPassword } from '../utils/password.js'
 import {
   generateAccessToken,
   generateRefreshToken,
@@ -7,18 +7,6 @@ import {
 } from '../utils/token.js'
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-const hashPassword = (password) => {
-  const salt = crypto.randomBytes(16).toString('hex')
-  const derived = crypto.scryptSync(password, salt, 64).toString('hex')
-  return `${salt}:${derived}`
-}
-
-const verifyPassword = (password, storedHash) => {
-  const [salt, key] = storedHash.split(':')
-  const derived = crypto.scryptSync(password, salt, 64)
-  return crypto.timingSafeEqual(Buffer.from(key, 'hex'), derived)
-}
 
 export const signup = async (req, res, next) => {
   try {
